@@ -1,0 +1,84 @@
+
+<!-- 04_admin.html - Admin Panel -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Panel | TutorFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='02_style.css') }}">
+    <style>
+      table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+      th { background: #f4f4f4; }
+      .small-img { height:50px; width:80px; object-fit:cover; }
+      .publish-form { display:inline-block; margin-left:6px; }
+    </style>
+</head>
+<body>
+    <h1>Admin Panel</h1>
+    <p><a href="/">Home</a> | <a href="/logout">Logout</a></p>
+
+    <h2>Centres</h2>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Location</th><th>Owner ID</th><th>Contact</th><th>Proof</th><th>Published</th><th>Photos</th><th>Actions</th></tr>
+      {% for c in centres %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.location }}</td>
+        <td>{{ c.owner_id }}</td>
+        <td>{{ c.contact if c.contact else '' }}</td>
+        <td>{{ c.proof if c.proof else '' }}</td>
+        <td>{{ 'Yes' if c.published else 'No' }}</td>
+        <td>
+          {% for p in photos %}
+            {% if p.centre_id == c.id %}
+              <img src="/{{ p.filename }}" class="small-img">
+            {% endif %}
+          {% endfor %}
+        </td>
+        <td>
+          <form class="publish-form" action="/admin/toggle_publish" method="post">
+            <input type="hidden" name="centre_id" value="{{ c.id }}">
+            {% if c.published %}
+              <button type="submit" name="action" value="unpublish">Unpublish</button>
+            {% else %}
+              <button type="submit" name="action" value="publish">Publish</button>
+            {% endif %}
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>Students</h2>
+    <table>
+      <tr><th>ID</th><th>First</th><th>Middle</th><th>Last</th><th>DOB</th><th>Centre ID</th><th>User Email</th></tr>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.first_name }}</td>
+        <td>{{ s.middle_name }}</td>
+        <td>{{ s.last_name }}</td>
+        <td>{{ s.dob }}</td>
+        <td>{{ s.centre_id }}</td>
+        <td>{{ s.user_email }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>Users</h2>
+    <table>
+      <tr><th>ID</th><th>Email</th><th>Role</th><th>Centre ID</th></tr>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ u.centre_id }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+</body>
+</html>

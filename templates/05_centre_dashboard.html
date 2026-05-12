@@ -1,0 +1,119 @@
+<!-- 05_centre_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Dashboard | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='02_style.css') }}">
+</head>
+<body>
+    <button class="logout-btn" onclick="window.location.href='/logout'">Logout</button>
+    <form action="/centre/upload_photos" method="post" enctype="multipart/form-data" style="margin-top:10px;">
+        <label>Upload Centre Photos (you can select multiple)</label><br>
+        <input type="file" name="photos" multiple accept="image/*"><br>
+        <button type="submit">Upload Photos</button>
+    </form>
+
+    <form action="/centre/publish" method="post" style="margin-top:10px;">
+        {% if centre and centre.published %}
+            <button type="submit" name="action" value="unpublish">Unpublish from Home</button>
+        {% else %}
+            <button type="submit" name="action" value="publish">Publish on Home</button>
+        {% endif %}
+    </form>
+
+    <div id="centre-photos" style="margin-top:12px;">
+        {% if photos and photos|length > 0 %}
+            <div class="slideshow-container">
+                {% for ph in photos %}
+                    <div class="mySlides fade">
+                        <img src="/{{ ph.filename }}" style="width:100%; max-height:300px; object-fit:cover;">
+                    </div>
+                {% endfor %}
+                <!-- Next/prev -->
+                <a class="prev" onclick="plusSlides(-1)">❮</a>
+                <a class="next" onclick="plusSlides(1)">❯</a>
+            </div>
+            <br>
+        {% else %}
+            <p>No photos uploaded yet.</p>
+        {% endif %}
+    </div>
+
+    <script>
+    var slideIndex = 1;
+    showSlides(slideIndex);
+    function plusSlides(n) { showSlides(slideIndex += n); }
+    function showSlides(n) {
+        var i;
+        var slides = document.getElementsByClassName("mySlides");
+        if (slides.length == 0) return;
+        if (n > slides.length) { slideIndex = 1 }
+        if (n < 1) { slideIndex = slides.length }
+        for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+        slides[slideIndex-1].style.display = "block";
+    }
+    </script>
+
+    
+    <div class="centre-nav">
+        <a href="/centre">Attendance</a>
+        <a href="/centre/students">Students</a>
+    </div>
+    
+    <div class="container">
+        <h1 class="dashboard-header">Centre Dashboard - {{ centre.name }}</h1>
+        
+        <div class="month-selector">
+            <label>Select Month: </label>
+            <select id="month-select" onchange="loadAttendance()">
+                {% for month in months %}
+                <option value="{{ month }}" {% if month == current_month %}selected{% endif %}>{{ month }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <form action="/centre/mark_attendance" method="POST">
+            <input type="hidden" name="month" id="selected-month" value="{{ current_month }}">
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Father</th>
+                        {% for date in dates %}
+                        <th>{{ date[-2:] }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.first_name }} {{ student.middle_name if student.middle_name else '' }} {{ student.last_name }}</td>
+                        <td>{{ student.father_name }}</td>
+                        {% for date in dates %}
+                        <td>
+                            <select name="att_{{ student.id }}_{{ date }}">
+                                <option value="P" {% if attendance[student.id][date] == 'P' %}selected{% endif %}>P</option>
+                                <option value="A" {% if attendance[student.id][date] == 'A' %}selected{% endif %}>A</option>
+                                <option value="L" {% if attendance[student.id][date] == 'L' %}selected{% endif %}>L</option>
+                            </select>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="submit-attendance">Save Attendance</button>
+        </form>
+        
+        <form action="/centre/export" method="POST" style="text-align: center; margin: 30px 0;">
+            <button type="submit" class="export-btn">Export This Month to Excel</button>
+        </form>
+    </div>
+    
+    <script src="{{ url_for('static', filename='08_script.js') }}"></script>
+</body>
+</html>

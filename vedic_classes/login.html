@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedic Classes - Login & Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ef454b, #500761, #7a4aea, #171216);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    padding: 20px;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.form-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 5px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 45px;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-box {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.5s ease;
+    display: none;
+}
+
+.form-box.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.form-box h2 {
+    color: #fff;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 28px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    color: rgba(255, 255, 255, 0.9);
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-box input:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.form-box input::placeholder {
+    color: #aaa;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.form-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+.form-box button:active {
+    transform: translateY(0);
+}
+
+.success-message {
+    color: #4caf50;
+    text-align: center;
+    margin-top: 15px;
+    display: none;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #ff6b6b;
+    text-align: center;
+    margin-top: 15px;
+    display: none;
+    font-size: 14px;
+}
+
+.form-info {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .auth-container {
+        max-width: 100%;
+    }
+
+    .form-box {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+
+    .form-box h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-box input {
+        padding: 11px 12px;
+        font-size: 16px;
+    }
+
+    .toggle-btn {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+    <!-- Toggle Buttons -->
+    <div class="form-toggle">
+        <button class="toggle-btn active" onclick="showForm('login')">Login</button>
+        <button class="toggle-btn" onclick="showForm('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form-box active">
+        <h2>Student Login</h2>
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit">Login</button>
+            <div class="success-message" id="loginSuccess">Login successful! Redirecting...</div>
+            <div class="error-message" id="loginError"></div>
+        </form>
+        <div class="form-info">Don't have an account? Click Register to create one</div>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="registerForm" class="form-box">
+        <h2>Student Registration</h2>
+        <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="phoneNo">Phone Number</label>
+                <input type="tel" id="phoneNo" name="phone" placeholder="Enter your phone number" required pattern="[0-9]{10}">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" name="password" placeholder="Create a password" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required minlength="6">
+            </div>
+            <button type="submit">Register</button>
+            <div class="success-message" id="regSuccess">Registration successful! Please login.</div>
+            <div class="error-message" id="regError"></div>
+        </form>
+        <div class="form-info">Already have an account? Click Login to sign in</div>
+    </div>
+</div>
+
+<script>
+function showForm(formType) {
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+
+    if (formType === 'login') {
+        loginForm.classList.add('active');
+        registerForm.classList.remove('active');
+        toggleBtns[0].classList.add('active');
+        toggleBtns[1].classList.remove('active');
+    } else {
+        registerForm.classList.add('active');
+        loginForm.classList.remove('active');
+        toggleBtns[1].classList.add('active');
+        toggleBtns[0].classList.remove('active');
+    }
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+
+    // Store in localStorage for demo purposes
+    const storedUsers = JSON.parse(localStorage.getItem('vedic_users') || '{}');
+    
+    if (storedUsers[email] && storedUsers[email].password === password) {
+        document.getElementById('loginSuccess').style.display = 'block';
+        document.getElementById('loginError').style.display = 'none';
+        setTimeout(() => {
+            alert('Welcome back, ' + storedUsers[email].name + '!');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }, 1000);
+    } else {
+        document.getElementById('loginError').style.display = 'block';
+        document.getElementById('loginError').textContent = 'Invalid email or password!';
+        document.getElementById('loginSuccess').style.display = 'none';
+    }
+}
+
+function handleRegister(event) {
+    event.preventDefault();
+    const name = document.getElementById('fullName').value;
+    const email = document.getElementById('regEmail').value;
+    const phone = document.getElementById('phoneNo').value;
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (password !== confirmPassword) {
+        document.getElementById('regError').style.display = 'block';
+        document.getElementById('regError').textContent = 'Passwords do not match!';
+        document.getElementById('regSuccess').style.display = 'none';
+        return;
+    }
+
+    // Store in localStorage for demo purposes
+    const storedUsers = JSON.parse(localStorage.getItem('vedic_users') || '{}');
+    
+    if (storedUsers[email]) {
+        document.getElementById('regError').style.display = 'block';
+        document.getElementById('regError').textContent = 'Email already registered!';
+        document.getElementById('regSuccess').style.display = 'none';
+        return;
+    }
+
+    storedUsers[email] = { name, email, phone, password };
+    localStorage.setItem('vedic_users', JSON.stringify(storedUsers));
+
+    document.getElementById('regSuccess').style.display = 'block';
+    document.getElementById('regError').style.display = 'none';
+    
+    setTimeout(() => {
+        document.getElementById('fullName').value = '';
+        document.getElementById('regEmail').value = '';
+        document.getElementById('phoneNo').value = '';
+        document.getElementById('regPassword').value = '';
+        document.getElementById('confirmPassword').value = '';
+        showForm('login');
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
+
+
+

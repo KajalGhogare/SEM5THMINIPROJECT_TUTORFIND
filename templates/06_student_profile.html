@@ -1,0 +1,71 @@
+<!-- 06_student_profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='02_style.css') }}">
+</head>
+<body>
+    <button class="logout-btn" onclick="window.location.href='/logout'">Logout</button>
+    
+    <div class="container">
+        <h1 class="dashboard-header">My Attendance</h1>
+        {% if session.get('display_name') %}
+         <p class="nav-user">
+         {{ session.get('display_name') }}
+            {% if session.get('centre_photo') %}
+                <img src="{{ session.get('centre_photo') }}"
+                class="nav-centre-photo"
+             style="height:30px; width:30px; border-radius:50%; object-fit:cover; vertical-align:middle; margin-left:8px;">
+            {% endif %}
+        </p>
+        {% endif %}
+
+        <div class="month-selector">
+            <label>Select Month: </label>
+            <select onchange="window.location.href='/student?month=' + this.value">
+                {% for month in months %}
+                <option value="{{ month }}" {% if month == current_month %}selected{% endif %}>{{ month }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <h2>Present Dates in {{ current_month }}</h2>
+        <div class="information">
+            {% if present_dates %}
+            {% for date in present_dates %}
+            <div class="inf1">
+                <i id="symbol1" class="fa-solid fa-calendar-check"></i>
+                <h3 class="text1">{{ date }}</h3>
+                <p class="textinf1">Present</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No attendance recorded yet.</p>
+            {% endif %}
+        </div>
+        
+        <h2>Full Record</h2>
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr class="{{ 'present' if record.status == 'P' else 'absent' }}">
+                    <td>{{ record.date }}</td>
+                    <td>{{ 'Present' if record.status == 'P' else 'Absent' if record.status == 'A' else 'Late' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

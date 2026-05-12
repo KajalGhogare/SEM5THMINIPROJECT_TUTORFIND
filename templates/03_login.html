@@ -1,0 +1,40 @@
+<!-- 03_login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='02_style.css') }}">
+</head>
+<body style="background: linear-gradient(135deg, #007BFF, #5C9EFF);">
+    <div class="login-container">
+        <h2 class="title">Login/Register</h2>
+        <p class="subtitle">Access your account to explore courses and manage your classes.</p>
+        
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                <span class="toggle-password" onclick="togglePass()">👁️</span>
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+            
+            <div class="extra-links">
+                <a href="#">Forgot Password?</a>
+                <a href="/register">Create New Account</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='08_script.js') }}"></script>
+</body>
+</html>

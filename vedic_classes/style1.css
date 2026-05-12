@@ -1,0 +1,93 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);
+    background-size:400% 400%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0%}
+    50%{background-position:100%}
+    100%{background-position:0%}
+}
+
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    background: rgba(255,255,255,0.2);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    width:350px;
+    text-align:center;
+    animation: slide 1s ease;
+}
+
+@keyframes slide{
+    from{transform:translateY(50px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+.login-box h2{
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+.login-box button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#6a11cb;
+    color:#fff;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-box button:hover{
+    background:#2575fc;
+}
+
+/* Tablet */
+@media(max-width:992px){
+    .login-box{
+        width:300px;
+        padding:30px;
+    }
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .login-box{
+        width:90%;
+        padding:25px;
+    }
+
+    .login-box h2{
+        font-size:20px;
+    }
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorFind - Find the Best Tuition Centre Near You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='02_style.css') }}">
+
+<style>
+.home-slideshow { position: relative; width:100%; height:240px; overflow:hidden; margin-top:10px; }
+.homeSlide { position:absolute; width:100%; height:100%; background-size:cover; background-position:center; opacity:0; transition:opacity 1s; }
+.homeSlide.show { opacity:1; }
+</style>
+<script>
+window.addEventListener('load', function(){
+    var slides = document.getElementsByClassName('homeSlide');
+    var idx = 0;
+    if(slides.length==0) return;
+    slides[idx].classList.add('show');
+    setInterval(function(){
+        slides[idx].classList.remove('show');
+        idx = (idx+1)%slides.length;
+        slides[idx].classList.add('show');
+    }, 4000);
+});
+</script>
+</head>
+<body>
+<div class="whole-page">
+    <div class="nav">
+        <div class="logo">
+            <a href="/"><h1>TutorFind</h1></a>
+        </div>
+
+        <div id="para">
+            <ul class="navbar">
+                <li><a href="#">Classes</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Online Classes</a></li>
+                        <li><a href="#">Offline Classes</a></li>
+                        <li><a href="#">Private Tutors</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Skills/Courses</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Programming</a></li>
+                        <li><a href="#">Design</a></li>
+                        <li><a href="#">Languages</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Books/Notes</a>
+                    <ul class="dropdown">
+                        <li><a href="#">E-books</a></li>
+                        <li><a href="#">Notes PDFs</a></li>
+                        <li><a href="#">Study Material</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Tests</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Mock Tests</a></li>
+                        <li><a href="#">Online Quizzes</a></li>
+                        <li><a href="#">Past Papers</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <a href="/login"><button class="std">Login/Register</button></a>
+    </div>
+
+    <div class="second-div">
+        <h1 class="head">Find the Best Tuition Centre Near You</h1>
+        <p class="text">Your journey to academic excellence starts here. Browse, compare, and 
+            <p class="newpara">connect with the best coaching classes effortlessly.</p></p>
+
+        <form action="/search" method="POST" class="search">
+            <input type="text" name="subject" placeholder="Enter subject or course name..." class="search-centre">
+    <div id="home-slideshow" class="home-slideshow">
+        {% if home_photos and home_photos|length > 0 %}
+            {% for ph in home_photos %}
+            <div class="homeSlide" style="background-image:url(/{{ ph.filename }});"></div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    
+            <input type="text" name="location" placeholder="Location (e.g., city, zip)" class="search-location">
+            <button type="submit" class="search-btn">
+               Search
+                    </button>
+        </form>
+    </div>
+
+    <div class="why">
+        <h2 class="whyt">Why Choose TutorFind?</h2>
+        <p class="qualities">We simplify the process of finding the perfect tuition, saving you time and effort.</p>
+        
+        <div class="information">
+            <div class="inf1">
+                <i id="symbol1" class="fa-solid fa-magnifying-glass"></i>
+                <h3 class="text1">Easy Search</h3>
+                <p class="textinf1">Quickly find coaching centres by course, subject, or location with our powerful search.</p>
+            </div>
+            
+            <div class="inf2">
+                <i id="symbol2" class="fa-solid fa-circle-check"></i>
+                <h3 class="text2">Verified Centres</h3>
+                <p class="textinf2">We list trusted and verified tuition centres to ensure quality education for learners.</p>
+            </div>
+            
+            <div class="inf3">
+                <i id="symbol3" class="fa-solid fa-file"></i>
+                <h3 class="text3">Detailed Information</h3>
+                <p class="textinf3">Access comprehensive details about courses, fees, timings, and faculty for each centre.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="platform">
+        <h3 class="platforminf">A Platform For Everyone</h3>
+        <div class="platform1and2">
+            <div class="platform1">
+                <h2 class="forstudents">For Students</h2>
+                <h2 class="text-platform1">Empowering Learners</h2>
+                <p class="text-platform-inf1">Find the perfect course, manage your schedule, and track your academic progress all in one place. Your path to success is just a few clicks away.</p>
+                <ul class="space">
+                    <li class="listitems1"><span>Browse and apply for courses from top centres.</span></li>
+                    <li class="listitems2"><span>Get a personalized dashboard to view your schedule.</span></li>
+                    <li class="listitems3"><span>Receive notifications and updates from your centre.</span></li>
+                </ul>
+                <button onclick="window.location.href='/register?role=student'" class="std_account"><h3>Create Student Account</h3></button>
+            </div>
+            
+            <div class="platform2">
+                <h2 class="forteachers">For Teachers</h2>
+                <h2 class="text-platform2">Simplifying Management</h2>
+                <p class="text-platform-inf2">List your courses, manage student enrollments, and communicate effectively. We provide the tools to help you grow your tuition centre.</p>
+                <ul class="space2">
+                    <li class="items-start"><span>Showcase your courses and faculty to a wide audience.</span></li>
+                    <li class="items-start"><span>Easily manage applications and registrations online.</span></li>
+                    <li class="items-start"><span>Get insights and analytics on your course performance.</span></li>
+                </ul>
+                <button onclick="window.location.href='/register?role=centre'" class="centreaccount"><h3>List Your Centre</h3></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="thirdphase">
+        <h2 class="Featured">Featured Tuition Centres</h2>
+        <div class="featuresthree">
+            <div class="feature1">
+                <div class="modernclass1">
+                    <h2 id="modern">Modern Classroom</h2>
+                </div>
+                <h2 class="containtdiv1">Excel Coaching Classes</h2>
+                <p class="Featureid1">Specializing in Engineering and Medical entrance exams. Experienced faculty and proven results.</p>
+                <button class="buttonid" onclick="alert('View Details - Coming Soon')">View Details</button>
+            </div>
+            
+            <div class="feature2">
+                <div class="modernclass2">
+                    <h2 id="modern">Library Facilities</h2>
+                </div>
+                <h2 class="containtdiv2">Scholars Academy</h2>
+                <p class="Featureid2">Expert guidance for CBSE and ICSE board examinations for classes 8th to 12th.</p>
+                <button class="buttonid" onclick="alert('View Details - Coming Soon')">View Details</button>
+            </div>
+            
+            <div class="feature3">
+                <div class="modernclass3">
+                    <h2 id="modern">Interactive Learning</h2>
+                </div>
+                <h2 class="containtdiv3">Concept Clear Tutors</h2>
+                <p class="Featureid3">Personalized one-on-one and small group tuitions for all subjects. Building strong foundations.</p>
+                <button class="buttonid" onclick="alert('View Details - Coming Soon')">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="big">
+        <div class="container">
+            <div class="grid">
+                <div>
+                    <h3 class="textlogo">TutorFind</h3>
+                    <p class="textgray">Connecting students with <br>
+                      the best tuition centres <br>
+                      across the country.</p>
+                </div>
+                <div>
+                    <h3 class="textlg">Quick Links</h3>
+                    <ul>
+                        <li class="mb1"><a href="#">About Us</a></li>
+                        <li class="mb2"><a href="#">Contact</a></li>
+                        <li class="mb3"><a href="#">FAQ</a></li>
+                        <li class="mb4"><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="textlg1">For Centres</h3>
+                    <ul>
+                        <li class="mb5"><a href="/register?role=centre">List your Centre</a></li>
+                        <li class="mb6"><a href="/login">Centre Login</a></li>
+                        <li class="mb7"><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="textlg2">For Students</h3>
+                    <ul>
+                        <li class="mb8"><a href="/register?role=student">Create Account</a></li>
+                        <li class="mb9"><a href="/login">Student Login</a></li>
+                        <li class="mb10"><a href="#">Browse Courses</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border">
+                &copy; 2025 TutorFind. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='08_script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roll Number Quiz</title>
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6c63ff, #a29bfe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Numbers */
+.numbers {
+    font-size: 24px;
+    margin: 20px 0;
+    animation: fadeIn 1s ease;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #6c63ff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4b45c4;
+    transform: scale(1.05);
+}
+
+/* Result */
+#result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Success Animation */
+#successBox {
+    margin-top: 20px;
+    padding: 15px;
+    background: #d4edda;
+    color: #155724;
+    border-radius: 10px;
+    animation: pop 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animations */
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🎯 Quick Quiz</h1>
+    <p>Add these roll numbers:</p>
+
+    <div class="numbers">
+        <span>13</span>
+        <span>+</span>
+        <span>18</span>
+        <span>+</span>
+        <span>42</span>
+    </div>
+
+    <input type="number" id="answer" placeholder="Enter your answer">
+
+    <button onclick="checkAnswer()">Submit</button>
+
+    <p id="result"></p>
+
+    <!-- Animation Box -->
+    <div id="successBox" class="hidden">
+        ✅ Correct! Redirecting...
+    </div>
+</div>
+
+<script>
+    function checkAnswer() {
+    let ans = document.getElementById("answer").value;
+    let result = document.getElementById("result");
+    let successBox = document.getElementById("successBox");
+
+    if (ans == 73) {
+        result.style.color = "green";
+        result.innerText = "Correct Answer! 🎉";
+
+        successBox.classList.remove("hidden");
+
+        // Redirect after animation
+        setTimeout(() => {
+            window.location.href = "Final MINI Project\templates\01_index.html";
+        }, 2000);
+
+    } else {
+        result.style.color = "red";
+        result.innerText = "Wrong Answer ❌ Try again!";
+    }
+}
+</script>
+</body>
+</html>

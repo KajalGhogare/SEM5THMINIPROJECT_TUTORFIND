@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Student System - Alarm & Timer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+       body {
+    font-family: 'Segoe UI', Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    color: #2f3542;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* Heading */
+h1 {
+    color: #ffffff;
+    letter-spacing: 1px;
+    font-size: 28px;
+    margin: 20px 0;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    color: #ffffff;
+    margin: 15px 0 10px 0;
+    font-size: 20px;
+}
+
+h3 {
+    color: #ffffff;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* Card Box */
+.box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin: 15px auto;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    margin: 8px 5px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #764ba2, #667eea);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button.danger {
+    background: linear-gradient(45deg, #ff6b6b, #ff4757);
+}
+
+button.danger:hover {
+    background: linear-gradient(45deg, #ff4757, #ff6b6b);
+}
+
+/* Special Sections */
+#clock {
+    font-size: 32px;
+    color: #667eea;
+    font-weight: bold;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+#timer {
+    font-size: 48px;
+    color: #2ed573;
+    font-weight: bold;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+}
+
+#sessions {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#alarmsList {
+    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.alarm-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: white;
+    margin: 5px 0;
+    border-radius: 6px;
+    border-left: 4px solid #667eea;
+}
+
+.alarm-item.enabled {
+    border-left-color: #2ed573;
+}
+
+.alarm-item.disabled {
+    opacity: 0.6;
+    border-left-color: #ccc;
+}
+
+.alarm-time {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 18px;
+}
+
+.alarm-label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.alarm-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.alarm-controls button {
+    padding: 6px 12px;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Display Box */
+#bigDisplay {
+    font-size: 16px;
+    background: linear-gradient(135deg, #dfe4ea, #ced6e0);
+    padding: 20px;
+    border-radius: 10px;
+    color: #2f3542;
+    line-height: 1.6;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Input */
+input[type="time"] {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    font-size: 16px;
+    width: 100%;
+    max-width: 200px;
+    transition: border-color 0.3s ease;
+}
+
+input[type="time"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+input[type="text"] {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    font-size: 14px;
+    width: 100%;
+    max-width: 300px;
+    margin: 10px 0;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Status Message */
+#status {
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-weight: 600;
+    display: none;
+}
+
+#status.active {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+#status.inactive {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Graph canvas */
+canvas {
+    background: white;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+/* Notification Badge */
+.badge {
+    display: inline-block;
+    background: #ff4757;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .box {
+        width: 90%;
+        padding: 15px;
+        margin: 12px auto;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    #clock {
+        font-size: 28px;
+    }
+
+    #timer {
+        font-size: 40px;
+    }
+
+    #bigDisplay {
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    button {
+        padding: 10px 16px;
+        font-size: 13px;
+        border-radius: 6px;
+    }
+
+    input[type="time"] {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    header h1 {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .main-content {
+        padding: 15px 0 20px 0;
+    }
+
+    .box {
+        width: 95%;
+        padding: 15px;
+        margin: 12px auto;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+        margin: 15px 0 10px 0;
+    }
+
+    h2 {
+        font-size: 16px;
+        margin: 10px 0 8px 0;
+    }
+
+    h3 {
+        font-size: 14px;
+        margin: 8px 0;
+    }
+
+    #clock {
+        font-size: 24px;
+        padding: 15px;
+    }
+
+    #timer {
+        font-size: 36px;
+        margin: 12px 0;
+    }
+
+    #sessions {
+        font-size: 14px;
+    }
+
+    #bigDisplay {
+        font-size: 13px;
+        padding: 12px;
+        min-height: 80px;
+    }
+
+    button {
+        width: auto;
+        max-width: 100%;
+        margin: 6px 4px;
+        display: inline-block;
+        padding: 10px 14px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+
+    input[type="time"] {
+        width: 100%;
+        max-width: 280px;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        max-width: 280px;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    .alarm-item {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .alarm-time {
+        font-size: 16px;
+    }
+
+    .alarm-controls button {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    canvas {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100%;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .box {
+        width: 97%;
+        padding: 12px;
+        margin: 10px auto;
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-size: 18px;
+        margin: 12px 0 8px 0;
+    }
+
+    h2 {
+        font-size: 14px;
+        margin: 8px 0 6px 0;
+    }
+
+    h3 {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    #clock {
+        font-size: 20px;
+        padding: 12px;
+    }
+
+    #timer {
+        font-size: 32px;
+        margin: 10px 0;
+    }
+
+    #sessions {
+        font-size: 12px;
+    }
+
+    #bigDisplay {
+        font-size: 12px;
+        padding: 10px;
+        min-height: 70px;
+        line-height: 1.4;
+    }
+
+    button {
+        width: 100%;
+        max-width: 180px;
+        margin: 5px auto;
+        display: block;
+        padding: 10px 12px;
+        font-size: 11px;
+        border-radius: 5px;
+    }
+
+    input[type="time"] {
+        width: 100%;
+        max-width: 200px;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 5px;
+        margin: 5px 0;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        max-width: 200px;
+        padding: 10px;
+        font-size: 12px;
+        border-radius: 5px;
+        margin: 5px 0;
+    }
+
+    .alarm-item {
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .alarm-time {
+        font-size: 14px;
+    }
+
+    .alarm-controls button {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    canvas {
+        width: 100% !important;
+        height: 250px !important;
+        max-width: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<h1>Smart Student System</h1>
+
+<div class="box">
+    <h2 id="clock"></h2>
+</div>
+
+<!-- Alarm -->
+<div class="box">
+    <h3>Alarm</h3>
+    <input type="time" id="alarmTime">
+    <button onclick="setAlarm()">Set Alarm</button>
+    <p id="status">No alarm set</p>
+</div>
+
+<!-- Timer -->
+<div class="box">
+    <h3>Study Timer</h3>
+    <h2 id="timer">25:00</h2>
+    <button onclick="startTimer()">Start</button>
+    <p id="sessions">Sessions: 0</p>
+</div>
+
+<!-- Buttons -->
+<div class="box">
+    <button onclick="openPlanner()">Study Planner</button>
+    <button onclick="openMeditation()">Meditation</button>
+    <button onclick="showGraph()">Show Graph</button>
+</div>
+
+<!-- Display -->
+<div class="box">
+    <div id="bigDisplay">Motivation & Prayer will appear here</div>
+</div>
+
+<canvas id="chart" width="400" height="200"></canvas>
+
+<audio id="alarmSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let alarmTime = null;
+let alarmTriggered = false;
+let snoozeCount = 0;
+
+let studySessions = 0;
+let studyData = [];
+
+const messages = [
+    "Stay focused on your goals",
+    "Consistency leads to success",
+    "Work hard and stay disciplined",
+    "You are capable of achieving more",
+    "Do not stop until you are proud"
+];
+
+const prayer = `Om Bhur Bhuvah Swaha
+Tat Savitur Varenyam
+Bhargo Devasya Dheemahi
+Dhiyo Yo Nah Prachodayat`;
+
+// Clock
+function updateClock() {
+    let now = new Date();
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+
+// Alarm
+function setAlarm() {
+    alarmTime = document.getElementById("alarmTime").value;
+    alarmTriggered = false;
+    document.getElementById("status").innerText =
+        "Alarm set for " + alarmTime;
+}
+
+function triggerAlarm() {
+    let msg = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById("bigDisplay").innerText =
+        msg + "\n\n" + prayer;
+
+    document.getElementById("alarmSound").play();
+
+    if (confirm("Snooze for 5 minutes?")) {
+        snoozeAlarm();
+    }
+}
+
+function snoozeAlarm() {
+    snoozeCount++;
+    let now = new Date();
+    now.setMinutes(now.getMinutes() + 5);
+
+    alarmTime = now.toTimeString().slice(0,5);
+    alarmTriggered = false;
+}
+
+setInterval(() => {
+    if (alarmTime && !alarmTriggered) {
+        let now = new Date().toTimeString().slice(0,5);
+        if (now >= alarmTime) {
+            alarmTriggered = true;
+            triggerAlarm();
+        }
+    }
+}, 1000);
+
+// Timer
+function startTimer() {
+    studySessions++;
+    document.getElementById("sessions").innerText =
+        "Sessions: " + studySessions;
+
+    studyData.push(25);
+    countdown(1500);
+}
+
+function countdown(sec) {
+    if (sec > 0) {
+        let m = Math.floor(sec / 60);
+        let s = sec % 60;
+
+        document.getElementById("timer").innerText =
+            `${m}:${s < 10 ? '0' : ''}${s}`;
+
+        setTimeout(() => countdown(sec - 1), 1000);
+    } else {
+        alert("Take a break!");
+    }
+}
+
+// Graph
+function showGraph() {
+    if (studyData.length === 0) {
+        alert("No data available");
+        return;
+    }
+
+    new Chart(document.getElementById("chart"), {
+        type: 'line',
+        data: {
+            labels: studyData.map((_, i) => i + 1),
+            datasets: [{
+                label: 'Minutes',
+                data: studyData
+            }]
+        }
+    });
+}
+
+// Planner
+function openPlanner() {
+    alert(`Time     | Subject           | Task
+6:00 AM | Compiler Design | Phases
+4:00 PM | Networks        | OSI Model
+6:00 PM | IoT             | Sensors`);
+}
+
+// Meditation
+function openMeditation() {
+    alert(`Sit comfortably
+Close eyes
+Breathe slowly
+Focus on breathing`);
+}
+</script>
+
+</body>
+</html>

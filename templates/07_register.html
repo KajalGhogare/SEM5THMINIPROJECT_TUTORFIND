@@ -1,0 +1,98 @@
+<!-- 07_register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='02_style.css') }}">
+</head>
+<body style="background: linear-gradient(135deg, #007BFF, #5C9EFF);">
+    <div class="register-container">
+        <h2 class="title">Create Account</h2>
+        <p class="subtitle">Join as a student or centre owner.</p>
+
+        <div class="input-group">
+            <label>Account Type</label>
+            <select name="role" id="role-select" onchange="toggleRoleFields()">
+                <option value="student" {% if role == "student" %}selected{% endif %}>Student</option>
+                <option value="centre" {% if role == "centre" %}selected{% endif %}>Centre Owner</option>
+            </select>
+        </div>
+        
+        <form action="/register" method="POST">
+            <input type="hidden" name="role" value="{{ role }}">
+            
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" id="reg-password" placeholder="Create password" required>
+                <span class="toggle-password" onclick="toggleRegPass()">👁️</span>
+            </div>
+            
+            {% if role == 'student' %}
+            <div id="student-fields">
+            <div class="input-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+            <div class="input-group">
+                <label>Middle Name</label>
+                <input type="text" name="middle_name" placeholder="(optional)">
+            </div>
+            <div class="input-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+            </div>
+            </div>
+            {% endif %}
+            {% if role == 'centre' %}
+            <div id="centre-owner-fields">
+                <div class="input-group">
+                    <label>Centre Name</label>
+                    <input type="text" name="centre_name" required>
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" name="location" required>
+                </div>
+                <div class="input-group">
+                    <label>Contact</label>
+                    <input type="text" name="contact" placeholder="Phone or email" required>
+                </div>
+                <div class="input-group">
+                    <label>Proof (ID / Registration docs)</label>
+                    <input type="text" name="proof" placeholder="Proof reference or ID">
+                </div>
+            </div>
+            {% endif %}
+
+            
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <script>
+            function toggleRoleFields(){
+                var role = document.getElementById('role-select').value;
+                var studentFields = document.getElementById('student-fields');
+                if(role === 'student'){ studentFields.style.display = 'block'; }
+                else { studentFields.style.display = 'none'; }
+            }
+            // initialize
+            setTimeout(toggleRoleFields, 100);
+        </script>
+    </div>
+
+    <script src="{{ url_for('static', filename='08_script.js') }}"></script>
+</body>
+</html>
